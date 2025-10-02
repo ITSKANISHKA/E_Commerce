@@ -1,0 +1,67 @@
+<% layout('layouts/boilerplate') %>  
+<%- include('../partials/navbar')%>
+<div class="row">
+    
+            
+                <div class="col-md-4 col-sm-6 mb-3">
+                    <div class="card mx-auto" style="width: 18rem;" >
+                       <img src="<%= foundProduct.img %>" class="card-img-top" alt="...">
+                       <div class="card-body">
+                         <h5 class="card-title"><%= foundProduct.name %></h5>
+                            <h5 class="card-title">$<%= foundProduct.price %></h5>
+                         <p class="card-text"><%= foundProduct.desc %></p>  
+                        <!-- <a href="#" class="btn btn-info">View</a> -->
+                       <!-- <a href="/products/<%=foundProduct._id%>/edit" class="btn btn-sm btn-light">Home</a> -->
+                        <a href="#" class="btn btn-sm btn-secondary">ADD PRODUCT</a>
+                        <a href="/products/<%=foundProduct._id%>/edit" class="btn btn-sm btn-dark">EDIT</a>
+                        <a href="#" class="btn btn-sm btn-success">BUY PROJECT</a>
+                        </div>  
+
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 mb-3">
+                    <h1 class="'display-5">REVIEW</h1>
+                    <!-- <form action="" method="">
+                        <div>
+                            <label for=""></label>
+                            <input type="range" min="0" max="" step="">
+                        </div>
+                    </form> -->
+                    <form action="/products/<%=foundProduct._id%>/review" method="POST">
+            <div class="mb-3">
+                <label class="form-label" for="rating">rating</label>
+                <input class="form-control" type="range" min="0" max="5" name="rating" id="rating">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="comment">Comment</label>
+                <textarea id="comment" class="form-control" row="3" col="3" name="comment"></textarea>
+            </div>
+
+            <button class="btn btn-sm btn-success">Add review</button>
+
+        </form>
+        <div class="my-3">
+
+          <% for(let review of foundProduct.reviews){ %>
+            <div class="card">
+              <div class="card-header">
+                Rating: <%= review.rating%>
+              </div>
+              <div class="card-body">
+                <div class="card-title">Comment : <%=review.comment%></div>
+               </div>
+              <p>
+                <% if(review.createdAt){ %>
+                  <%=review.createdAt.toDateString()%>
+                <%}%>
+                
+              </p>
+              <a href="#" class="btn btn-primary">delete</a>
+            </div>
+
+          <% } %>
+        </div>
+    
+        </div>
+       </div>
+    </div>

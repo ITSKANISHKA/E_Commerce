@@ -1,0 +1,33 @@
+<% layout('layouts/boilerplate') %>  
+<%- include('../partials/navbar')%>
+<div class="row">
+    <div class="col-6 mx-auto">
+        <form action="/products" method="Post">
+            <div class="mb-3">
+                <label for="naam">Name:</label>
+                <input type="text" class="form-control" name="name" id="naam" placeholder="name of the product">
+            </div>
+
+            <div class=""mb-3">
+                <label for="img">Image:</label>
+                <input type="text" class="form-control" name="img" id="img" placeholder="Image of the product">
+            </div>
+
+            <div class=""mb-3">
+                <label for="Paisa">Price:</label>
+                <input type="number" class="form-control" name="price" id="Paisa" placeholder="Price of the product">
+            </div>
+
+
+            <div class=""mb-3">
+                <label for="dec">Description:</label>
+                <!-- <input type="text" class="form-control" name="img" id="nimg" placeholder="Desc of the product"> -->
+                <textarea name="desc" id="desc" rows=5  class="form-control" cols="30" rows="10" placeholder="Description of the product"></textarea>
+            </div>
+            <button class="btn tn-sm btn-success">Add Product</button>
+
+        </form>
+    </div>
+        </div>
+</body>
+</html>
